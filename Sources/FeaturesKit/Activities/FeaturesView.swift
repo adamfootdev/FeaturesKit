@@ -134,7 +134,7 @@ public struct FeaturesView: View {
 
     private var horizontalPadding: CGFloat {
         #if os(tvOS)
-        return 240
+        return 80
         #else
         return 40
         #endif
