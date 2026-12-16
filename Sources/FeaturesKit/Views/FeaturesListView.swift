@@ -15,7 +15,17 @@ struct FeaturesListView: View {
     }
 
     var body: some View {
-        #if os(watchOS)
+        #if os(tvOS)
+        ScrollView {
+            LazyVGrid(columns: columns, spacing: 40) {
+                itemsView
+            }
+            .padding(.horizontal, 40)
+            .padding(.bottom, 20)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+
+        #elseif os(watchOS)
         itemsView
 
         #else
@@ -36,8 +46,16 @@ struct FeaturesListView: View {
     private var itemsView: some View {
         ForEach(Array(items.enumerated()), id: \.0) { _, item in
             FeatureItemRow(item)
+                #if os(tvOS)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                #endif
         }
     }
+
+    private var columns: [GridItem] = [
+        GridItem(.flexible(minimum: 500, maximum: .infinity), spacing: 32),
+        GridItem(.flexible(minimum: 500, maximum: .infinity), spacing: 32)
+    ]
 
     private var verticalSpacing: CGFloat {
         #if os(tvOS)

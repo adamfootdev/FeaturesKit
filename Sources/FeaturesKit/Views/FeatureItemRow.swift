@@ -15,7 +15,7 @@ struct FeatureItemRow: View {
     }
 
     var body: some View {
-        HStack(spacing: horizontalSpacing) {
+        HStack(alignment: alignment, spacing: horizontalSpacing) {
             if let systemImage = item.systemImage {
                 Image(systemName: systemImage)
                     .resizable()
@@ -23,6 +23,9 @@ struct FeatureItemRow: View {
                     .foregroundStyle(item.imageTint)
                     .frame(width: imageSize, height: imageSize)
                     .accessibilityElement(children: .ignore)
+                    #if os(tvOS)
+                    .padding(.top, 12)
+                    #endif
             }
 
             VStack(alignment: .leading, spacing: verticalSpacing) {
@@ -37,9 +40,17 @@ struct FeatureItemRow: View {
         }
     }
 
+    private var alignment: VerticalAlignment {
+        #if os(tvOS)
+        return .top
+        #else
+        return .center
+        #endif
+    }
+
     private var horizontalSpacing: CGFloat {
         #if os(tvOS)
-        return 40
+        return 32
         #else
         return 16
         #endif
@@ -55,7 +66,7 @@ struct FeatureItemRow: View {
 
     private var imageSize: CGFloat {
         #if os(tvOS)
-        return 60
+        return 72
         #else
         return 30
         #endif
@@ -71,7 +82,7 @@ struct FeatureItemRow: View {
 
     private var descriptionFont: Font {
         #if os(tvOS)
-        return .headline
+        return .system(.callout, weight: .semibold)
         #elseif os(watchOS)
         return .footnote
         #else

@@ -15,7 +15,9 @@ public enum FKTitleStyle: Sendable {
     var font: Font {
         switch self {
         case .standard:
-            #if os(visionOS)
+            #if os(tvOS)
+            return .title3.bold()
+            #elseif os(visionOS)
             return .largeTitle
             #elseif os(watchOS)
             return .title3.bold()
@@ -23,7 +25,9 @@ public enum FKTitleStyle: Sendable {
             return .title2.bold()
             #endif
         case .large:
-            #if os(visionOS)
+            #if os(tvOS)
+            return .title2.bold()
+            #elseif os(visionOS)
             return .extraLargeTitle2
             #elseif os(watchOS)
             return .title3.bold()
